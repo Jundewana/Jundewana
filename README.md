@@ -1,6 +1,8 @@
 <img src="header.svg" alt="Muhamad Arjun Dewana" width="100%"/>
 
 <p align="center">
+  <a href="https://jundewana.github.io/Portofolio/"><img src="https://img.shields.io/badge/Portfolio-jundewana.github.io-161b22?style=flat-square&logo=githubpages&logoColor=3fb950&labelColor=0d1117" alt="Portfolio"/></a>
+  <a href="mailto:arjuna.dewana@gmail.com"><img src="https://img.shields.io/badge/Email-arjuna.dewana@gmail.com-161b22?style=flat-square&logo=gmail&logoColor=3fb950&labelColor=0d1117" alt="Email"/></a>
   <a href="https://www.linkedin.com/in/jundewana/"><img src="https://img.shields.io/badge/LinkedIn-jundewana-161b22?style=flat-square&logo=linkedin&logoColor=3fb950&labelColor=0d1117" alt="LinkedIn"/></a>
   <a href="https://twitter.com/JunDewana"><img src="https://img.shields.io/badge/X-@JunDewana-161b22?style=flat-square&logo=x&logoColor=3fb950&labelColor=0d1117" alt="X"/></a>
   <a href="https://www.instagram.com/jundewana/"><img src="https://img.shields.io/badge/Instagram-jundewana-161b22?style=flat-square&logo=instagram&logoColor=3fb950&labelColor=0d1117" alt="Instagram"/></a>
