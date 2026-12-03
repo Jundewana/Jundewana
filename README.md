@@ -1,6 +1,8 @@
 <img src="header.svg" alt="Muhamad Arjun Dewana" width="100%"/>
 
 <p align="center">
+  <a href="https://jundewana.github.io/Portofolio/"><img src="https://img.shields.io/badge/Portfolio-jundewana.github.io-161b22?style=flat-square&logo=githubpages&logoColor=3fb950&labelColor=0d1117" alt="Portfolio"/></a>
+  <a href="mailto:arjuna.dewana@gmail.com"><img src="https://img.shields.io/badge/Email-arjuna.dewana@gmail.com-161b22?style=flat-square&logo=gmail&logoColor=3fb950&labelColor=0d1117" alt="Email"/></a>
   <a href="https://www.linkedin.com/in/jundewana/"><img src="https://img.shields.io/badge/LinkedIn-jundewana-161b22?style=flat-square&logo=linkedin&logoColor=3fb950&labelColor=0d1117" alt="LinkedIn"/></a>
   <a href="https://twitter.com/JunDewana"><img src="https://img.shields.io/badge/X-@JunDewana-161b22?style=flat-square&logo=x&logoColor=3fb950&labelColor=0d1117" alt="X"/></a>
   <a href="https://www.instagram.com/jundewana/"><img src="https://img.shields.io/badge/Instagram-jundewana-161b22?style=flat-square&logo=instagram&logoColor=3fb950&labelColor=0d1117" alt="Instagram"/></a>
@@ -42,9 +44,9 @@ I didn't trust an LLM to edit video directly, so it only writes the plan. Everyt
 - **Perancangan Media Pembelajaran Algoritma Sorting dan Queue menggunakan Pixel Game Maker MV**. Jurnal Tekno Kompak, 2024
 - **Perspektif Islam dalam Game Persona 4 Golden**. Edudeena, 2024
 
-## Tools I reach for
+## Tools
 
-`Python` `FastAPI` `React` `Node.js` `Ollama` `LiteLLM` `FAISS` `RAGAS` `FFmpeg` `OpenCV` `Remotion` `SLURM` `Arduino` `Raspberry Pi`
+<img src="tools.svg" alt="Tools: Python, JavaScript, Java, C++, PHP, R, MATLAB, RAG, GraphRAG, Ollama, LiteLLM, FAISS, RAGAS, OpenCV, YOLOv8, FastAPI, React, Node.js, Flutter, FFmpeg, Remotion, Linux, SLURM, Git, Arduino, Raspberry Pi" width="100%"/>
 
 <br/>
 
@@ -59,4 +61,4 @@ I didn't trust an LLM to edit video directly, so it only writes the plan. Everyt
 <!--START_SECTION:activity-->
 <!--END_SECTION:activity-->
 
-<sub>Stats, the snake and this list update themselves every night through GitHub Actions.</sub>
+<sub>Stats, the snake and this list update themselves every 6 hours through GitHub Actions.</sub>
