@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="900" height="230">
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .t { font-size: 15px; font-weight: 700; fill: #e6edf3; }
-    .s { font-size: 12px; fill: #8b949e; }
-    .bx { fill: #161b22; stroke: #30363d; stroke-width: 1.4; }
-    .hl { stroke: #d29922; }
-    .k { font-size: 13px; font-weight: 700; fill: #e6edf3; }
-    .m { font-size: 11px; fill: #8b949e; }
-    .a { stroke: #30363d; stroke-width: 1.6; fill: none; }
+    .t { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+    .s { font-size: 12px; fill: #A5F3FF; }
+    .bx { fill: #06207A; stroke: #0B57E8; stroke-width: 1.4; }
+    .hl { stroke: #FF1F3D; }
+    .k { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+    .m { font-size: 11px; fill: #A5F3FF; }
+    .a { stroke: #0B57E8; stroke-width: 1.6; fill: none; }
   </style>
-  <rect x=".5" y=".5" width="899" height="229" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <rect x=".5" y=".5" width="899" height="229" rx="12" fill="#050B1A" stroke="#0B57E8"/>
   <text x="32" y="42" class="t">racik-reels: raw footage + one line of Indonesian → a reel ready to post</text>
   <text x="32" y="64" class="s">the LLM only plans. code renders and checks. runs on a CPU laptop · 236 tests</text>
 
@@ -31,14 +31,14 @@
   <text x="636" y="130" class="k" text-anchor="middle">checks</text>
   <text x="636" y="150" class="m" text-anchor="middle">hook · loudness</text>
 
-  <rect class="bx" x="752" y="86" width="56" height="98" rx="8" style="stroke:#3fb950"/>
-  <text x="780" y="140" class="k" text-anchor="middle" style="fill:#3fb950">9:16</text>
-  <text x="826" y="142" style="font-size:20px;fill:#3fb950">✓</text>
+  <rect class="bx" x="752" y="86" width="56" height="98" rx="8" style="stroke:#2FD6FF"/>
+  <text x="780" y="140" class="k" text-anchor="middle" style="fill:#2FD6FF">9:16</text>
+  <text x="826" y="142" style="font-size:20px;fill:#2FD6FF">✓</text>
 
-  <circle r="5" fill="#3fb950">
+  <circle r="5" fill="#2FD6FF">
     <animateMotion dur="3.2s" repeatCount="indefinite" path="M160 135 H212 M340 135 H392 M520 135 H572 M700 135 H752"/>
   </circle>
-  <circle r="5" fill="#d29922" opacity=".9">
+  <circle r="5" fill="#FF1F3D" opacity=".9">
     <animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M160 135 H212 M340 135 H392 M520 135 H572 M700 135 H752"/>
   </circle>
 
