@@ -10,6 +10,7 @@
     .b { transform-box: fill-box; transform-origin: left; animation: grow 1.2s cubic-bezier(.4,0,.2,1) both; }
     .b2 { animation-delay: .15s } .b3 { animation-delay: .3s } .b4 { animation-delay: .45s }
     @keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+    @media (prefers-reduced-motion: reduce) { .b { animation: none } }
   </style>
   <rect x=".5" y=".5" width="899" height="259" rx="12" fill="#0d1117" stroke="#30363d"/>
 

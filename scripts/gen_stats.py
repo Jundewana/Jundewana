@@ -96,7 +96,7 @@ def render_langs(repos, top=6):
   <style>
     text {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
     .t {{ font-size: 15px; font-weight: 700; fill: #e6edf3; }}
-    .u {{ font-size: 11px; fill: #6e7681; }}
+    .u {{ font-size: 11px; fill: #8b949e; }}
     .n {{ font-size: 13px; fill: #e6edf3; }}
     .p {{ font-size: 12px; fill: #8b949e; }}
     .bar {{ transform-box: fill-box; transform-origin: left; animation: grow .8s ease-out both; }}
@@ -183,11 +183,11 @@ def render(weeks):
   <style>
     text {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
     .t {{ font-size: 15px; font-weight: 700; fill: #e6edf3; }}
-    .u {{ font-size: 11px; fill: #6e7681; }}
+    .u {{ font-size: 11px; fill: #8b949e; }}
     .big {{ font-size: 28px; font-weight: 700; fill: #e6edf3; }}
     .acc {{ fill: #3fb950; }}
     .lab {{ font-size: 12px; fill: #8b949e; }}
-    .m, .d {{ font-size: 10px; fill: #6e7681; }}
+    .m, .d {{ font-size: 10px; fill: #8b949e; }}
     rect[style] {{ animation: pop .4s ease-out both; }}
     @keyframes pop {{ from {{ opacity: 0 }} to {{ opacity: 1 }} }}
   </style>
