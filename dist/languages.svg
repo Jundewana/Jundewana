@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 244" width="900" height="244">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .t { font-size: 15px; font-weight: 700; fill: #e6edf3; }
+    .u { font-size: 11px; fill: #6e7681; }
+    .n { font-size: 13px; fill: #e6edf3; }
+    .p { font-size: 12px; fill: #8b949e; }
+    .bar { transform-box: fill-box; transform-origin: left; animation: grow .8s ease-out both; }
+    @keyframes grow { from { transform: scaleX(0) } }
+    @media (prefers-reduced-motion: reduce) { .bar { animation: none } }
+  </style>
+  <rect x=".5" y=".5" width="899" height="243" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <text x="32" y="38" class="t">languages · public repos</text>
+  <text x="868" y="38" class="u" text-anchor="end">average share per repo</text>
+  <text x="32" y="80" class="n">Python</text><rect x="190" y="70" width="600" height="12" rx="6" fill="#161b22"/><rect class="bar" x="190" y="70" width="188.7" height="12" rx="6" fill="#3572A5" style="animation-delay:0.0s"/><text x="868" y="80" class="p" text-anchor="end">31.5%</text><text x="32" y="108" class="n">JavaScript</text><rect x="190" y="98" width="600" height="12" rx="6" fill="#161b22"/><rect class="bar" x="190" y="98" width="106.5" height="12" rx="6" fill="#f1e05a" style="animation-delay:0.1s"/><text x="868" y="108" class="p" text-anchor="end">17.8%</text><text x="32" y="136" class="n">Java</text><rect x="190" y="126" width="600" height="12" rx="6" fill="#161b22"/><rect class="bar" x="190" y="126" width="60.0" height="12" rx="6" fill="#b07219" style="animation-delay:0.2s"/><text x="868" y="136" class="p" text-anchor="end">10.0%</text><text x="32" y="164" class="n">R</text><rect x="190" y="154" width="600" height="12" rx="6" fill="#161b22"/><rect class="bar" x="190" y="154" width="60.0" height="12" rx="6" fill="#198CE7" style="animation-delay:0.3s"/><text x="868" y="164" class="p" text-anchor="end">10.0%</text><text x="32" y="192" class="n">PHP</text><rect x="190" y="182" width="600" height="12" rx="6" fill="#161b22"/><rect class="bar" x="190" y="182" width="46.5" height="12" rx="6" fill="#4F5D95" style="animation-delay:0.4s"/><text x="868" y="192" class="p" text-anchor="end">7.8%</text><text x="32" y="220" class="n">TypeScript</text><rect x="190" y="210" width="600" height="12" rx="6" fill="#161b22"/><rect class="bar" x="190" y="210" width="38.9" height="12" rx="6" fill="#3178c6" style="animation-delay:0.5s"/><text x="868" y="220" class="p" text-anchor="end">6.5%</text>
+</svg>

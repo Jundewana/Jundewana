@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 130" width="440" height="130">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .t { font-size: 14px; font-weight: 700; fill: #e6edf3; }
+    .s { font-size: 12px; fill: #8b949e; }
+  </style>
+  <rect x=".5" y=".5" width="439" height="129" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <rect x="0" y="18" width="3" height="22" fill="#3fb950"/>
+  <text x="20" y="34" class="t">Chatbot_Netradapt</text>
+  <text x="20" y="62" class="s">NetraBot and QuizSense, for an edtech</text><text x="20" y="80" class="s">startup serving visually impaired students</text>
+  <circle cx="25" cy="110" r="5" fill="#f34b7d"/>
+  <text x="38" y="114" class="s">chatbot</text>
+</svg>

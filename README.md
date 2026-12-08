@@ -30,16 +30,20 @@ I didn't trust an LLM to edit video directly, so it only writes the plan. Everyt
 
 ## Smaller things
 
-- [CV-LicensePlateDetection](https://github.com/Jundewana/CV-LicensePlateDetection): YOLOv8 plate detector, trained with Roboflow data
-- [Chatbot_Netradapt](https://github.com/Jundewana/Chatbot_Netradapt): NetraBot and QuizSense, for an edtech startup serving visually impaired students
-- [HotelManagementSystem](https://github.com/Jundewana/HotelManagementSystem): bookings, check-ins and billing in PHP
-- [botdiscordAI](https://github.com/Jundewana/botdiscordAI): my first LLM project, a Discord bot from 2023
+<p align="center">
+  <a href="https://github.com/Jundewana/CV-LicensePlateDetection"><img src="assets/cards/plate.svg" alt="CV-LicensePlateDetection: YOLOv8 plate detector, trained with Roboflow data" width="49%"/></a>
+  <a href="https://github.com/Jundewana/Chatbot_Netradapt"><img src="assets/cards/netradapt.svg" alt="Chatbot_Netradapt: NetraBot and QuizSense, for an edtech startup serving visually impaired students" width="49%"/></a>
+  <a href="https://github.com/Jundewana/HotelManagementSystem"><img src="assets/cards/hotel.svg" alt="HotelManagementSystem: Bookings, check-ins and billing" width="49%"/></a>
+  <a href="https://github.com/Jundewana/botdiscordAI"><img src="assets/cards/discord.svg" alt="botdiscordAI: My first LLM project, a Discord bot from 2023" width="49%"/></a>
+</p>
 
 ## Papers
 
-- **Adapting GraphRAG for Scenario-Based Question Answering in Indonesian Maritime Law**. IC3INA 2026
-- **Perancangan Media Pembelajaran Algoritma Sorting dan Queue menggunakan Pixel Game Maker MV**. Jurnal Tekno Kompak, 2024
-- **Perspektif Islam dalam Game Persona 4 Golden**. Edudeena, 2024
+<img src="assets/cards/paper-graphrag.svg" alt="Adapting GraphRAG for Scenario-Based Question Answering in Indonesian Maritime Law. IC3INA 2026" width="100%"/>
+
+<img src="assets/cards/paper-sorting.svg" alt="Perancangan Media Pembelajaran Algoritma Sorting dan Queue menggunakan Pixel Game Maker MV. Jurnal Tekno Kompak, 2024" width="100%"/>
+
+<img src="assets/cards/paper-persona.svg" alt="Perspektif Islam dalam Game Persona 4 Golden. Edudeena, 2024" width="100%"/>
 
 ## Tools
 
@@ -47,17 +51,21 @@ I didn't trust an LLM to edit video directly, so it only writes the plan. Everyt
 
 <br/>
 
-<details>
-<summary><b>GitHub activity</b></summary>
-<br/>
+## Activity
 
 <img src="dist/stats.svg" alt="Current and longest streak, total contributions and a heatmap of the last 12 months" width="100%"/>
+
+<img src="dist/languages.svg" alt="Most used programming languages in my public repositories" width="100%"/>
+
+<details>
+<summary><b>Contribution snake</b></summary>
+<br/>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dist/snake.svg"/>
   <img src="dist/snake-light.svg" alt="Animated snake eating my contribution graph" width="100%"/>
 </picture>
 
-<sub>Both refresh every 6 hours through GitHub Actions.</sub>
+<sub>Activity cards refresh every 6 hours through GitHub Actions.</sub>
 
 </details>

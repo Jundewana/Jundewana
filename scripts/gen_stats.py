@@ -1,4 +1,4 @@
-"""Generate dist/stats.svg: streaks + a 12-month contribution heatmap.
+"""Generate dist/stats.svg (streaks, 12-month heatmap) and dist/languages.svg.
 
 Runs inside GitHub Actions. Needs GH_TOKEN (the default github.token works;
 a personal token in secrets.GH_PAT also counts private contributions).
@@ -24,13 +24,26 @@ query($login: String!) {
 }
 """
 
+LANG_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+      nodes { languages(first: 20) { edges { size node { name color } } } }
+    }
+  }
+}
+"""
+
+# markup and notebooks are mostly generated output, not hand-written code
+SKIP_LANGS = {"Jupyter Notebook", "HTML", "CSS"}
+
 COLORS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
 
 
-def fetch(login):
+def graphql(query, login):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": login}}).encode(),
+        data=json.dumps({"query": query, "variables": {"login": login}}).encode(),
         headers={
             "Authorization": f"bearer {os.environ['GH_TOKEN']}",
             "Content-Type": "application/json",
@@ -40,8 +53,62 @@ def fetch(login):
         data = json.load(r)
     if "errors" in data:
         sys.exit(f"GitHub API error: {data['errors']}")
-    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    return data["data"]["user"]
+
+
+def fetch(login):
+    cal = graphql(QUERY, login)["contributionsCollection"]["contributionCalendar"]
     return [[(d["date"], d["contributionCount"]) for d in w["contributionDays"]] for w in cal["weeks"]]
+
+
+def fetch_langs(login):
+    repos = graphql(LANG_QUERY, login)["repositories"]["nodes"]
+    return [
+        {(e["node"]["name"], e["node"]["color"] or "#8b949e"): e["size"] for e in r["languages"]["edges"]}
+        for r in repos
+    ]
+
+
+def render_langs(repos, top=6):
+    # every repo weighs the same, so one repo with bundled libraries cannot take over
+    shares = {}
+    for repo in repos:
+        code = {k: v for k, v in repo.items() if k[0] not in SKIP_LANGS}
+        size = sum(code.values())
+        for key, v in code.items():
+            shares[key] = shares.get(key, 0) + v / size
+    langs = sorted(((n, c, v) for (n, c), v in shares.items()), key=lambda l: -l[2])
+    total = sum(v for _, _, v in langs) or 1
+    shown = langs[:top]
+    height = 76 + 28 * len(shown)
+    rows = []
+    for i, (name, color, size) in enumerate(shown):
+        y = 70 + i * 28
+        pct = 100 * size / total
+        rows.append(
+            f'<text x="32" y="{y + 10}" class="n">{name}</text>'
+            f'<rect x="190" y="{y}" width="600" height="12" rx="6" fill="#161b22"/>'
+            f'<rect class="bar" x="190" y="{y}" width="{max(6, 6 * pct):.1f}" height="12" rx="6" fill="{color}" '
+            f'style="animation-delay:{i * 0.1:.1f}s"/>'
+            f'<text x="868" y="{y + 10}" class="p" text-anchor="end">{pct:.1f}%</text>'
+        )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {height}" width="900" height="{height}">
+  <style>
+    text {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+    .t {{ font-size: 15px; font-weight: 700; fill: #e6edf3; }}
+    .u {{ font-size: 11px; fill: #6e7681; }}
+    .n {{ font-size: 13px; fill: #e6edf3; }}
+    .p {{ font-size: 12px; fill: #8b949e; }}
+    .bar {{ transform-box: fill-box; transform-origin: left; animation: grow .8s ease-out both; }}
+    @keyframes grow {{ from {{ transform: scaleX(0) }} }}
+    @media (prefers-reduced-motion: reduce) {{ .bar {{ animation: none }} }}
+  </style>
+  <rect x=".5" y=".5" width="899" height="{height - 1}" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <text x="32" y="38" class="t">languages · public repos</text>
+  <text x="868" y="38" class="u" text-anchor="end">average share per repo</text>
+  {''.join(rows)}
+</svg>
+"""
 
 
 def fake():
@@ -145,4 +212,7 @@ if __name__ == "__main__":
     os.makedirs("dist", exist_ok=True)
     with open("dist/stats.svg", "w") as f:
         f.write(render(weeks))
-    print("wrote dist/stats.svg")
+    if "--fake" not in sys.argv:
+        with open("dist/languages.svg", "w") as f:
+            f.write(render_langs(fetch_langs(login)))
+    print("wrote dist/*.svg")
