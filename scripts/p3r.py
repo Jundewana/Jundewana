@@ -47,15 +47,3 @@ def svg(w, h, label, body, style=""):
             f"<style>{style}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>"
             f'<defs><clipPath id="f"><rect width="{w}" height="{h}"/></clipPath></defs>'
             f'<g clip-path="url(#f)">{body}</g></svg>\n')
-
-
-def panel(w, h, title, note):
-    """Dark blue board with a white title slab, used by charts and lists."""
-    return (f'<rect width="{w}" height="{h}" fill="{NAVY}"/>'
-            f'<polygon points="0,0 {w},0 {w},{h} 0,{h}" fill="{DEEP}" opacity=".55"/>'
-            f'<polygon points="{w - 260},0 {w - 150},0 {w - 330},{h} {w - 440},{h}" fill="{BLUE}" opacity=".18"/>'
-            f'<polygon points="0,0 500,0 478,66 0,66" fill="{WHITE}"/>'
-            f'<polygon points="486,0 504,0 482,66 464,66" fill="{CYAN}"/>'
-            + text(title, 28, 47, 36, NAVY, skew=-10, fit=420)
-            + f'<polygon points="26,54 190,54 188,60 24,60" fill="{RED}"/>'
-            + text(note, w - 28, 42, 24, ICE, font="barlow", anchor="end", fit=w - 560))

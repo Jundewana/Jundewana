@@ -12,7 +12,7 @@ import random
 import sys
 import urllib.request
 
-from p3r import BLUE, CYAN, DEEP, ICE, NAVY, RED, WHITE, panel, svg, text
+from p3r import CYAN, ICE, NAVY, RED, WHITE, svg, text
 
 QUERY = """
 query($login: String!) {
@@ -83,21 +83,20 @@ def render_langs(repos, top=6):
     langs = sorted(((name, v) for (name, _), v in shares.items()), key=lambda l: -l[1])
     total = sum(v for _, v in langs) or 1
     shown = langs[:top]
-    height = 100 + 40 * len(shown)
+    height = 28 + 38 * len(shown)
     style = (".b{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}"
              "@keyframes grow{from{transform:scaleX(0)}}")
-    rows = [panel(1000, height, "LANGUAGES", "Public repos, average share per repo")]
+    rows = [f'<rect width="700" height="{height}" fill="{NAVY}"/>']
     for i, (name, share) in enumerate(shown):
-        y = 86 + 40 * i
+        y = 18 + 38 * i
         pct = 100 * share / total
-        end = 262 + 6.2 * pct
-        rows.append(text(name.upper(), 30, y + 23, 26, WHITE, skew=-12, fit=200))
-        rows.append(f'<polygon points="262,{y} 892,{y} 882,{y + 26} 252,{y + 26}" fill="{NAVY}"/>')
-        rows.append(f'<polygon class="b" style="animation-delay:{i * 0.08:.2f}s" points="262,{y} {end + 8:.0f},{y} '
-                    f'{end - 2:.0f},{y + 26} 252,{y + 26}" fill="{WHITE if i == 0 else CYAN}"/>')
-        rows.append(text(f"{pct:.1f}%", 976, y + 22, 24, ICE, anchor="end", skew=-12))
+        end = 180 + 4.2 * pct
+        rows.append(text(name, 20, y + 21, 26, WHITE, font="barlow", fit=140))
+        rows.append(f'<polygon class="b" style="animation-delay:{i * 0.08:.2f}s" points="180,{y} {end + 8:.0f},{y} '
+                    f'{end - 2:.0f},{y + 24} 170,{y + 24}" fill="{WHITE if i == 0 else CYAN}"/>')
+        rows.append(text(f"{pct:.1f}%", end + 20, y + 21, 24, ICE, font="barlow"))
     label = "Languages in public repos: " + ", ".join(f"{n} {100 * v / total:.1f}%" for n, v in shown)
-    return svg(1000, height, label, "".join(rows), style)
+    return svg(700, height, label, "".join(rows), style)
 
 
 def fake():
@@ -144,35 +143,33 @@ def render(weeks):
     active = sum(1 for _, c in days if c)
     current, longest = streaks(days)
     mx = max((c for _, c in days), default=0)
-    updated = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=7)
-    parts = [panel(1000, 340, "ACTIVITY", f"Last 12 months · updated {updated:%d %b %Y} WIB")]
+    parts = [f'<rect width="1000" height="276" fill="{NAVY}"/>']
 
-    stats = [(current, "CURRENT STREAK"), (longest, "LONGEST STREAK"), (total, "CONTRIBUTIONS"), (active, "ACTIVE DAYS")]
+    stats = [(total, "contributions"), (active, "active days"), (longest, "longest streak"), (current, "current streak")]
     for i, (value, label) in enumerate(stats):
-        x = 28 + 238 * i
-        face, ink, sub = (WHITE, NAVY, RED) if i == 0 else (NAVY, WHITE, CYAN)
-        parts.append(f'<polygon points="{x + 18},80 {x + 230},80 {x + 212},170 {x},170" fill="{face}"/>')
-        parts.append(text(value, x + 28, 137, 56, ink, skew=-12, fit=170))
-        parts.append(text(label, x + 24, 162, 20, sub, font="barlow", track=0.04))
+        x = 30 + 240 * i
+        parts.append(text(value, x, 66, 54, RED if i == 0 else WHITE, skew=-10, fit=100))
+        parts.append(text(label, x, 94, 24, ICE, font="barlow"))
 
-    cell, step, x0, y0 = 14, 17, 56, 204
+    cell, step, x0, y0 = 14, 17, 56, 146
     month_seen = None
     for wi, week in enumerate(weeks):
         x = x0 + wi * step
         first = dt.date.fromisoformat(week[0][0])
         if first.month != month_seen and first.day <= 7:
             month_seen = first.month
-            parts.append(text(first.strftime("%b").upper(), x, y0 - 10, 17, ICE, font="barlow"))
+            parts.append(text(first.strftime("%b"), x, y0 - 6, 17, ICE, font="barlow"))
         for date, c in week:
             wd = (dt.date.fromisoformat(date).weekday() + 1) % 7
             parts.append(f'<rect x="{x}" y="{y0 + wd * step}" width="{cell}" height="{cell}" '
                          f'fill="{COLORS[level(c, mx)]}"><title>{date}: {c}</title></rect>')
-    for row, name in ((1, "MON"), (3, "WED"), (5, "FRI")):
-        parts.append(text(name, 18, y0 + row * step + 12, 15, ICE, font="barlow"))
+    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        parts.append(text(name, 20, y0 + row * step + 12, 15, ICE, font="barlow"))
 
-    label = (f"GitHub activity, last 12 months: {total} contributions on {active} days, "
+    updated = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=7)
+    label = (f"GitHub activity, last 12 months, updated {updated:%d %b %Y}: {total} contributions on {active} days, "
              f"current streak {current}, longest streak {longest}")
-    return svg(1000, 340, label, "".join(parts))
+    return svg(1000, 276, label, "".join(parts))
 
 
 if __name__ == "__main__":
