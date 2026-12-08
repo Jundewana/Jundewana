@@ -1,15 +1,14 @@
 <img src="header.svg" alt="Muhamad Arjun Dewana" width="100%"/>
 
-<p align="center">
-  <a href="https://jundewana.github.io/Portofolio/"><img src="https://img.shields.io/badge/Portfolio-jundewana.github.io-161b22?style=flat-square&logo=githubpages&logoColor=3fb950&labelColor=0d1117" alt="Portfolio"/></a>
-  <a href="mailto:arjuna.dewana@gmail.com"><img src="https://img.shields.io/badge/Email-arjuna.dewana@gmail.com-161b22?style=flat-square&logo=gmail&logoColor=3fb950&labelColor=0d1117" alt="Email"/></a>
-  <a href="https://www.linkedin.com/in/jundewana/"><img src="https://img.shields.io/badge/LinkedIn-jundewana-161b22?style=flat-square&logo=linkedin&logoColor=3fb950&labelColor=0d1117" alt="LinkedIn"/></a>
-  <a href="https://twitter.com/JunDewana"><img src="https://img.shields.io/badge/X-@JunDewana-161b22?style=flat-square&logo=x&logoColor=3fb950&labelColor=0d1117" alt="X"/></a>
-  <a href="https://www.instagram.com/jundewana/"><img src="https://img.shields.io/badge/Instagram-jundewana-161b22?style=flat-square&logo=instagram&logoColor=3fb950&labelColor=0d1117" alt="Instagram"/></a>
-  <img src="https://komarev.com/ghpvc/?username=Jundewana&label=profile%20views&color=161b22&style=flat-square" alt="profile views"/>
-</p>
+I'm Muhamad Arjun Dewana, and I work on language models for Indonesian text, mostly retrieval-augmented generation. Right now I'm building AI agents at PT Tradco Energi Indonesia that take over parts of the company's daily work, including its Instagram content pipeline. Before that I spent a year in BRIN's NLP research group on question answering over Indonesian maritime law. That turned into my thesis at UPI and a paper at IC3INA 2026.
 
-I work on language models for Indonesian text, mostly retrieval-augmented generation. Right now I'm building AI agents at PT Tradco Energi Indonesia that take over parts of the company's daily work, including its Instagram content pipeline. Before that I spent a year in BRIN's NLP research group on question answering over Indonesian maritime law. That turned into my thesis at UPI and a paper at IC3INA 2026.
+<p align="center">
+  <a href="https://jundewana.github.io/Portofolio/"><img src="assets/badges/portfolio.svg" alt="Portfolio"/></a>
+  <a href="mailto:arjuna.dewana@gmail.com"><img src="assets/badges/email.svg" alt="Email"/></a>
+  <a href="https://www.linkedin.com/in/jundewana/"><img src="assets/badges/linkedin.svg" alt="LinkedIn"/></a>
+  <a href="https://twitter.com/JunDewana"><img src="assets/badges/x.svg" alt="X"/></a>
+  <a href="https://www.instagram.com/jundewana/"><img src="assets/badges/instagram.svg" alt="Instagram"/></a>
+</p>
 
 <br/>
 
@@ -31,12 +30,10 @@ I didn't trust an LLM to edit video directly, so it only writes the plan. Everyt
 
 ## Smaller things
 
-| | |
-|---|---|
-| [CV-LicensePlateDetection](https://github.com/Jundewana/CV-LicensePlateDetection) | YOLOv8 plate detector, trained with Roboflow data |
-| [Chatbot_Netradapt](https://github.com/Jundewana/Chatbot_Netradapt) | NetraBot and QuizSense, for an edtech startup serving visually impaired students |
-| [HotelManagementSystem](https://github.com/Jundewana/HotelManagementSystem) | bookings, check-ins and billing in PHP |
-| [botdiscordAI](https://github.com/Jundewana/botdiscordAI) | my first LLM project, a Discord bot from 2023 |
+- [CV-LicensePlateDetection](https://github.com/Jundewana/CV-LicensePlateDetection): YOLOv8 plate detector, trained with Roboflow data
+- [Chatbot_Netradapt](https://github.com/Jundewana/Chatbot_Netradapt): NetraBot and QuizSense, for an edtech startup serving visually impaired students
+- [HotelManagementSystem](https://github.com/Jundewana/HotelManagementSystem): bookings, check-ins and billing in PHP
+- [botdiscordAI](https://github.com/Jundewana/botdiscordAI): my first LLM project, a Discord bot from 2023
 
 ## Papers
 
@@ -50,17 +47,17 @@ I didn't trust an LLM to edit video directly, so it only writes the plan. Everyt
 
 <br/>
 
-## Activity
+<details>
+<summary><b>GitHub activity</b></summary>
+<br/>
 
-<img src="dist/stats.svg" alt="streak and contribution heatmap" width="100%"/>
+<img src="dist/stats.svg" alt="Current and longest streak, total contributions and a heatmap of the last 12 months" width="100%"/>
 
-<img src="dist/snake.svg" alt="snake eating my contribution graph" width="100%"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="dist/snake.svg"/>
+  <img src="dist/snake-light.svg" alt="Animated snake eating my contribution graph" width="100%"/>
+</picture>
 
-**Recently**
+<sub>Both refresh every 6 hours through GitHub Actions.</sub>
 
-<!--START_SECTION:activity-->
-1. 🎉 Merged PR [#1](https://github.com/Jundewana/Jundewana/pull/1) in [Jundewana/Jundewana](https://github.com/Jundewana/Jundewana)
-2. 💪 Opened PR [#1](https://github.com/Jundewana/Jundewana/pull/1) in [Jundewana/Jundewana](https://github.com/Jundewana/Jundewana)
-<!--END_SECTION:activity-->
-
-<sub>Stats, the snake and this list update themselves every 6 hours through GitHub Actions.</sub>
+</details>

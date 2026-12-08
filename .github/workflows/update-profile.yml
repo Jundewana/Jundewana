@@ -15,21 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  activity:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: jamesgeorge007/github-activity-readme@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          COMMIT_MSG: "chore: update recent activity"
-          MAX_LINES: 6
-
   visuals:
-    needs: activity
-    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -38,8 +24,10 @@ jobs:
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GH_PAT || github.token }}
           outputs: |
-            dist/snake.svg?palette=github-dark&color_snake=#3fb950
+            dist/snake.svg?palette=github-dark&color_snake=#f78166
+            dist/snake-light.svg?palette=github-light&color_snake=#bc4c00
 
       - uses: actions/setup-python@v6
         with:
