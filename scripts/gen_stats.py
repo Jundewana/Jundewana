@@ -1,8 +1,7 @@
-"""Generate dist/stats.svg (streaks, 12-month heatmap) and dist/languages.svg.
+"""Generate dist/stats.svg: streaks + a 12-month contribution heatmap.
 
 Runs inside GitHub Actions. Needs GH_TOKEN (the default github.token works;
 a personal token in secrets.GH_PAT also counts private contributions).
-Needs: pip install fonttools
 Usage: python scripts/gen_stats.py <github-username> [--fake]
 """
 import datetime as dt
@@ -11,8 +10,6 @@ import os
 import random
 import sys
 import urllib.request
-
-from p3r import CYAN, ICE, NAVY, RED, WHITE, svg, text
 
 QUERY = """
 query($login: String!) {
@@ -27,26 +24,13 @@ query($login: String!) {
 }
 """
 
-LANG_QUERY = """
-query($login: String!) {
-  user(login: $login) {
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-      nodes { languages(first: 20) { edges { size node { name color } } } }
-    }
-  }
-}
-"""
-
-# markup and notebooks are mostly generated output, not hand-written code
-SKIP_LANGS = {"Jupyter Notebook", "HTML", "CSS"}
-
-COLORS = ["#16225A", "#0B57E8", "#1590F5", "#2FD6FF", "#E6FCFF"]
+COLORS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
 
 
-def graphql(query, login):
+def fetch(login):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": query, "variables": {"login": login}}).encode(),
+        data=json.dumps({"query": QUERY, "variables": {"login": login}}).encode(),
         headers={
             "Authorization": f"bearer {os.environ['GH_TOKEN']}",
             "Content-Type": "application/json",
@@ -56,47 +40,8 @@ def graphql(query, login):
         data = json.load(r)
     if "errors" in data:
         sys.exit(f"GitHub API error: {data['errors']}")
-    return data["data"]["user"]
-
-
-def fetch(login):
-    cal = graphql(QUERY, login)["contributionsCollection"]["contributionCalendar"]
+    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     return [[(d["date"], d["contributionCount"]) for d in w["contributionDays"]] for w in cal["weeks"]]
-
-
-def fetch_langs(login):
-    repos = graphql(LANG_QUERY, login)["repositories"]["nodes"]
-    return [
-        {(e["node"]["name"], e["node"]["color"] or "#8b949e"): e["size"] for e in r["languages"]["edges"]}
-        for r in repos
-    ]
-
-
-def render_langs(repos, top=6):
-    # every repo weighs the same, so one repo with bundled libraries cannot take over
-    shares = {}
-    for repo in repos:
-        code = {k: v for k, v in repo.items() if k[0] not in SKIP_LANGS}
-        size = sum(code.values())
-        for key, v in code.items():
-            shares[key] = shares.get(key, 0) + v / size
-    langs = sorted(((name, v) for (name, _), v in shares.items()), key=lambda l: -l[1])
-    total = sum(v for _, v in langs) or 1
-    shown = langs[:top]
-    height = 28 + 38 * len(shown)
-    style = (".b{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}"
-             "@keyframes grow{from{transform:scaleX(0)}}")
-    rows = [f'<rect width="700" height="{height}" fill="{NAVY}"/>']
-    for i, (name, share) in enumerate(shown):
-        y = 18 + 38 * i
-        pct = 100 * share / total
-        end = 180 + 4.2 * pct
-        rows.append(text(name, 20, y + 21, 26, WHITE, font="barlow", fit=140))
-        rows.append(f'<polygon class="b" style="animation-delay:{i * 0.08:.2f}s" points="180,{y} {end + 8:.0f},{y} '
-                    f'{end - 2:.0f},{y + 24} 170,{y + 24}" fill="{WHITE if i == 0 else CYAN}"/>')
-        rows.append(text(f"{pct:.1f}%", end + 20, y + 21, 24, ICE, font="barlow"))
-    label = "Languages in public repos: " + ", ".join(f"{n} {100 * v / total:.1f}%" for n, v in shown)
-    return svg(700, height, label, "".join(rows), style)
 
 
 def fake():
@@ -143,42 +88,61 @@ def render(weeks):
     active = sum(1 for _, c in days if c)
     current, longest = streaks(days)
     mx = max((c for _, c in days), default=0)
-    parts = [f'<rect width="1000" height="276" fill="{NAVY}"/>']
 
-    stats = [(total, "contributions"), (active, "active days"), (longest, "longest streak"), (current, "current streak")]
-    for i, (value, label) in enumerate(stats):
-        x = 30 + 240 * i
-        parts.append(text(value, x, 66, 54, RED if i == 0 else WHITE, skew=-10, fit=100))
-        parts.append(text(label, x, 94, 24, ICE, font="barlow"))
-
-    cell, step, x0, y0 = 14, 17, 56, 146
+    cell, gap, x0, y0 = 12, 3, 60, 118
+    parts = []
     month_seen = None
     for wi, week in enumerate(weeks):
-        x = x0 + wi * step
+        x = x0 + wi * (cell + gap)
         first = dt.date.fromisoformat(week[0][0])
         if first.month != month_seen and first.day <= 7:
             month_seen = first.month
-            parts.append(text(first.strftime("%b"), x, y0 - 6, 17, ICE, font="barlow"))
+            parts.append(f'<text x="{x}" y="{y0 - 8}" class="m">{first.strftime("%b")}</text>')
         for date, c in week:
             wd = (dt.date.fromisoformat(date).weekday() + 1) % 7
-            parts.append(f'<rect x="{x}" y="{y0 + wd * step}" width="{cell}" height="{cell}" '
-                         f'fill="{COLORS[level(c, mx)]}"><title>{date}: {c}</title></rect>')
-    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        parts.append(text(name, 20, y0 + row * step + 12, 15, ICE, font="barlow"))
+            y = y0 + wd * (cell + gap)
+            parts.append(
+                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{COLORS[level(c, mx)]}" '
+                f'style="animation-delay:{wi * 0.018:.3f}s"><title>{date}: {c}</title></rect>'
+            )
 
+    def stat(x, value, label, accent=False):
+        cls = "big acc" if accent else "big"
+        return f'<text x="{x}" y="72" class="{cls}">{value}</text><text x="{x}" y="92" class="lab">{label}</text>'
+
+    width = max(900, x0 + len(weeks) * (cell + gap) + 30)
     updated = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=7)
-    label = (f"GitHub activity, last 12 months, updated {updated:%d %b %Y}: {total} contributions on {active} days, "
-             f"current streak {current}, longest streak {longest}")
-    return svg(1000, 276, label, "".join(parts))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 240" width="{width}" height="240">
+  <style>
+    text {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+    .t {{ font-size: 15px; font-weight: 700; fill: #e6edf3; }}
+    .u {{ font-size: 11px; fill: #6e7681; }}
+    .big {{ font-size: 28px; font-weight: 700; fill: #e6edf3; }}
+    .acc {{ fill: #3fb950; }}
+    .lab {{ font-size: 12px; fill: #8b949e; }}
+    .m, .d {{ font-size: 10px; fill: #6e7681; }}
+    rect[style] {{ animation: pop .4s ease-out both; }}
+    @keyframes pop {{ from {{ opacity: 0 }} to {{ opacity: 1 }} }}
+  </style>
+  <rect x=".5" y=".5" width="{width - 1}" height="239" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <text x="32" y="36" class="t">github activity · last 12 months</text>
+  <text x="{width - 32}" y="36" class="u" text-anchor="end">updated {updated:%d %b %Y} WIB</text>
+  {stat(32, f"{current} day{'s' if current != 1 else ''}", "current streak", accent=True)}
+  {stat(232, f"{longest} days", "longest streak")}
+  {stat(432, total, "contributions")}
+  {stat(632, active, "active days")}
+  <text x="28" y="{y0 + 1 * 15 + 10}" class="d">Mon</text>
+  <text x="28" y="{y0 + 3 * 15 + 10}" class="d">Wed</text>
+  <text x="28" y="{y0 + 5 * 15 + 10}" class="d">Fri</text>
+  {''.join(parts)}
+</svg>
+"""
 
 
 if __name__ == "__main__":
     login = sys.argv[1]
     weeks = fake() if "--fake" in sys.argv else fetch(login)
     os.makedirs("dist", exist_ok=True)
-    with open("dist/stats.svg", "w", encoding="utf-8") as f:
+    with open("dist/stats.svg", "w") as f:
         f.write(render(weeks))
-    if "--fake" not in sys.argv:
-        with open("dist/languages.svg", "w", encoding="utf-8") as f:
-            f.write(render_langs(fetch_langs(login)))
-    print("wrote dist/*.svg")
+    print("wrote dist/stats.svg")

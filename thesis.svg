@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .t { font-size: 15px; font-weight: 700; fill: #e6edf3; }
+    .s { font-size: 12px; fill: #8b949e; }
+    .d { font-size: 13px; fill: #c9d1d9; }
+    .v { font-size: 13px; font-weight: 700; }
+    .gr { fill: #3fb950; } .nv { fill: #484f58; }
+    .gt { fill: #3fb950; } .nt { fill: #8b949e; }
+    .b { transform-box: fill-box; transform-origin: left; animation: grow 1.2s cubic-bezier(.4,0,.2,1) both; }
+    .b2 { animation-delay: .15s } .b3 { animation-delay: .3s } .b4 { animation-delay: .45s }
+    @keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+  </style>
+  <rect x=".5" y=".5" width="899" height="259" rx="12" fill="#0d1117" stroke="#30363d"/>
+
+  <text x="32" y="42" class="t">Context recall on 200 scenario questions from Supreme Court rulings</text>
+  <text x="32" y="64" class="s">GraphRAG (MiniRAG, per-regulation graphs) vs Naive RAG (FAISS) · evaluated with RAGAS · run on BRIN HPC</text>
+
+  <!-- fisheries -->
+  <text x="32" y="112" class="d">Fisheries</text>
+  <rect x="150" y="98" width="611" height="18" rx="3" class="gr b"/>
+  <text x="770" y="112" class="v gt">0.94</text>
+  <rect x="150" y="122" width="279" height="18" rx="3" class="nv b b2"/>
+  <text x="438" y="136" class="v nt">0.43</text>
+
+  <!-- shipping -->
+  <text x="32" y="186" class="d">Shipping</text>
+  <rect x="150" y="172" width="644" height="18" rx="3" class="gr b b3"/>
+  <text x="803" y="186" class="v gt">0.99</text>
+  <rect x="150" y="196" width="130" height="18" rx="3" class="nv b b4"/>
+  <text x="289" y="210" class="v nt">0.20</text>
+
+  <rect x="32" y="234" width="10" height="10" rx="2" class="gr"/><text x="48" y="243" class="s">GraphRAG</text>
+  <rect x="140" y="234" width="10" height="10" rx="2" class="nv"/><text x="156" y="243" class="s">Naive RAG</text>
+</svg>
